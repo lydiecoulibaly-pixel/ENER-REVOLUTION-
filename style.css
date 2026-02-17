@@ -1,0 +1,88 @@
+
+body {
+background-color: #0d0d0d;
+color: white;
+font-family: 'Montserrat', sans-serif;
+margin: 0;
+}
+
+.navbar {
+display: flex;
+justify-content: space-between;
+padding: 20px 50px;
+background: #000;
+align-items: center;
+}
+
+.logo { height: 55px; }
+
+.main-title {
+text-align: center;
+font-size: 3rem;
+margin: 40px 0;
+}
+
+/* SYSTÈME DE GRILLE POUR LES CASES */
+.grille-principale {
+display: grid;
+/* Crée 3 colonnes égales. Sur mobile, il passera à 1 colonne automatiquement */
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 30px;
+padding: 0 50px 50px;
+}
+
+.case {
+height: 500px;
+border-radius: 30px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+padding-bottom: 30px;
+position: relative;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.canette {/* Force la taille sur TOUTES les canettes, y compris Fraise Sauvage */
+/* Dimensions forcées */
+width: 200px !important;
+height: 350px !important;
+
+/* Empêche la déformation */
+object-fit: contain !important;
+
+/* Positionnement */
+position: absolute;
+top: 30px;
+left: 50%;
+
+/* Centrage et inclinaison */
+transform: translateX(-50%) rotate(-15deg);
+
+/* Rendu propre */
+filter: drop-shadow(0 20px 30px rgba(0,0,0,0.6));
+z-index: 1;
+
+/* Sécurité : on s'assure qu'aucune bordure ou padding ne change la taille */
+padding: 0 !important;
+border: none !important;
+}
+
+
+/* Couleurs des fonds des cases */
+.blue { background: linear-gradient(#1e3c72, #000c24); }
+.red { background: linear-gradient(#b71c1c, #4a0000); }
+.purple { background: linear-gradient(#6a1b9a, #2a083d); }
+.green { background: linear-gradient(#2d5a27, #0d1a0b); }
+.black { background: linear-gradient(#424242, #111111); }
+.cyan { background: linear-gradient(#00acc1, #004d40); }
+.beige { background: linear-gradient(#d7ccc8, #5d4037); }
+.orange { background: linear-gradient(#fb8c00, #bf360c); }
+.yellow { background: linear-gradient(#fdd835, #f57f17); }
+
+.details { text-align: center; z-index: 2; }
+h2 { margin: 0; font-size: 1.4rem; }
+p { opacity: 0.7; font-size: 0.9rem; margin: 10px 0; }
+button { background: none; border: 1px solid white; color: white; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+
